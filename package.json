@@ -1,0 +1,11 @@
+{
+  "name": "music-inbox",
+  "version": "1.0.0",
+  "description": "Small music inbox app for collecting links and auto-tagging releases",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "node server.mjs",
+    "start:local": "HOST=127.0.0.1 PORT=3000 node server.mjs"
+  }
+}

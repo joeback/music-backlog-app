@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Music Inbox</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="hero">
+        <p class="eyebrow">Music triage</p>
+        <h1>Throw incoming links into one inbox.</h1>
+        <p class="hero-copy">
+          Paste a track or release URL, let the app guess the metadata, then clear the queue when you have listened.
+        </p>
+      </section>
+
+      <section class="composer panel">
+        <form id="add-form" class="add-form">
+          <label class="sr-only" for="url-input">Music link</label>
+          <input id="url-input" name="url" type="url" placeholder="https://..." required />
+          <button type="submit">Scan link</button>
+        </form>
+        <p class="storage-hint">
+          Stored locally in this folder, so your inbox stays here after you close the browser or stop the app.
+        </p>
+        <p id="status" class="status" aria-live="polite"></p>
+      </section>
+
+      <section class="overview">
+        <div class="metric panel">
+          <span class="metric-label">Unheard</span>
+          <strong id="unheard-count">0</strong>
+        </div>
+        <div class="metric panel">
+          <span class="metric-label">Heard</span>
+          <strong id="heard-count">0</strong>
+        </div>
+      </section>
+
+      <section class="queue">
+        <div class="section-head">
+          <h2>Inbox</h2>
+          <p>Items still waiting for a listen.</p>
+        </div>
+        <div id="unheard-list" class="card-grid"></div>
+      </section>
+
+      <section class="queue queue-heard">
+        <div class="section-head">
+          <h2>Heard</h2>
+          <p>Recently cleared items, kept for reference.</p>
+        </div>
+        <div id="heard-list" class="card-grid"></div>
+      </section>
+    </main>
+
+    <template id="card-template">
+      <article class="track-card panel">
+        <div class="card-top">
+          <div>
+            <p class="source-host"></p>
+            <h3 class="track-title"></h3>
+            <p class="track-artist"></p>
+          </div>
+          <div class="pill-row"></div>
+        </div>
+
+        <dl class="meta-grid">
+          <div>
+            <dt>Platform</dt>
+            <dd data-field="platform"></dd>
+          </div>
+          <div>
+            <dt>Label</dt>
+            <dd data-field="label"></dd>
+          </div>
+          <div>
+            <dt>Released</dt>
+            <dd data-field="releaseDate"></dd>
+          </div>
+          <div>
+            <dt>Genre</dt>
+            <dd data-field="genres"></dd>
+          </div>
+          <div>
+            <dt>Scanned</dt>
+            <dd data-field="scanSummary"></dd>
+          </div>
+        </dl>
+
+        <a class="track-link" target="_blank" rel="noreferrer">Open source</a>
+
+        <form class="edit-form hidden">
+          <input name="title" placeholder="Title" />
+          <input name="artist" placeholder="Artist" />
+          <input name="label" placeholder="Label" />
+          <input name="releaseDate" placeholder="YYYY-MM-DD" />
+          <input name="genres" placeholder="House, Jazz, Ambient" />
+          <textarea name="notes" rows="3" placeholder="Notes"></textarea>
+          <label class="checkbox">
+            <input name="djable" type="checkbox" />
+            <span>DJable</span>
+          </label>
+          <div class="button-row">
+            <button type="submit">Save</button>
+            <button type="button" data-action="cancel-edit" class="secondary">Cancel</button>
+          </div>
+        </form>
+
+        <div class="button-row">
+          <button type="button" data-action="toggle-heard"></button>
+          <button type="button" data-action="edit" class="secondary">Edit</button>
+          <button type="button" data-action="rescan" class="secondary">Rescan</button>
+          <button type="button" data-action="delete" class="danger">Delete</button>
+        </div>
+      </article>
+    </template>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+  </html>
